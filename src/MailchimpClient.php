@@ -209,8 +209,8 @@ class MailchimpClient
             'Authorization' => "Bearer $token",
             'X-Fern-Language' => 'PHP',
             'X-Fern-SDK-Name' => 'Mailchimp',
-            'X-Fern-SDK-Version' => '0.0.222',
-            'User-Agent' => 'mailchimp/marketing-sdk/0.0.222',
+            'X-Fern-SDK-Version' => '1.0.3',
+            'User-Agent' => 'mailchimp/marketing-sdk/1.0.3',
         ];
 
         $this->options = $options ?? [];

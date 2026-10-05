@@ -1,13 +1,13 @@
 {
   "name": "mailchimp/marketing-sdk",
-  "version": "0.0.222",
+  "version": "1.0.3",
   "description": "Mailchimp PHP Library",
   "keywords": [
     "mailchimp",
     "api",
     "sdk"
   ],
-  "license": "Apache-2.0",
+  "license": [],
   "require": {
     "php": "^8.1",
     "ext-json": "*",
