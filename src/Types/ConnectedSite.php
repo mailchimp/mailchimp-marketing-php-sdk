@@ -1,5 +1,21 @@
 <?php
 
+// Copyright © 2026 Intuit Inc.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+//
+// SPDX-License-Identifier: Apache-2.0
+
 namespace Mailchimp\Types;
 
 use Mailchimp\Core\Json\JsonSerializableType;
@@ -38,6 +54,18 @@ class ConnectedSite extends JsonSerializableType
     public ?string $foreignId;
 
     /**
+     * @var ?bool $isPixelEnabled Whether the Mailchimp tracking pixel is enabled for this connected site.
+     */
+    #[JsonProperty('is_pixel_enabled')]
+    public ?bool $isPixelEnabled;
+
+    /**
+     * @var ?string $listId The unique identifier for the list associated with the connected site, if any. Required before enabling the Mailchimp tracking pixel.
+     */
+    #[JsonProperty('list_id')]
+    public ?string $listId;
+
+    /**
      * @var ?string $platform The platform of the connected site.
      */
     #[JsonProperty('platform')]
@@ -67,6 +95,8 @@ class ConnectedSite extends JsonSerializableType
      *   createdAt?: ?DateTime,
      *   domain?: ?string,
      *   foreignId?: ?string,
+     *   isPixelEnabled?: ?bool,
+     *   listId?: ?string,
      *   platform?: ?string,
      *   siteScript?: ?ConnectedSiteSiteScript,
      *   storeId?: ?string,
@@ -80,6 +110,8 @@ class ConnectedSite extends JsonSerializableType
         $this->createdAt = $values['createdAt'] ?? null;
         $this->domain = $values['domain'] ?? null;
         $this->foreignId = $values['foreignId'] ?? null;
+        $this->isPixelEnabled = $values['isPixelEnabled'] ?? null;
+        $this->listId = $values['listId'] ?? null;
         $this->platform = $values['platform'] ?? null;
         $this->siteScript = $values['siteScript'] ?? null;
         $this->storeId = $values['storeId'] ?? null;

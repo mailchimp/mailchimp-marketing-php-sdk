@@ -590,7 +590,7 @@ $client->audiences->createAudienceContact(
 <dl>
 <dd>
 
-**$dataMode:** `?string` — Indicates the data processing mode. In `historical` mode, contact data changes do not trigger automations or webhooks. In `live mode`, such changes do trigger them.
+**$dataMode:** `?string` — Indicates the data processing mode. In `historical` mode, contact data changes do not trigger automations, webhooks or single opt-in or double opt-in workflows. In `live` mode, such changes do trigger them.
     
 </dd>
 </dl>
@@ -732,6 +732,71 @@ $client->audiences->getAudienceContact(
 </dl>
 </details>
 
+<details><summary><code>$client-&gt;audiences-&gt;deleteAudienceContact($audienceId, $contactId)</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Deletes a contact from the specified audience. This action is permanent and cannot be undone. Before calling this endpoint, you are responsible for exporting any contact or audience data you may need to retain. A successful request returns 204 No Content with an empty body. This endpoint removes the contact from the audience but is not designed to address data subject erasure requests, and the contact can be added or imported again later. If you need to permanently delete a contact's personal data and prevent the contact from being re-imported, use Delete list member (POST /3.0/lists/{list_id}/members/{subscriber_hash}/actions/delete-permanent).
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```php
+$client->audiences->deleteAudienceContact(
+    'audience_id',
+    'contact_id',
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**$audienceId:** `string` — The unique ID for the audience.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$contactId:** `string` — A unique identifier for the contact, which can be a Mailchimp contact ID or a channel hash. A channel hash must follow the format email:[md5_hash] (where the hash is the MD5 of the lowercased email address) or sms:[sha256_hash] (where the hash is the SHA256 of the E.164-formatted phone number).
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>$client-&gt;audiences-&gt;patchAudienceContact($audienceId, $contactId, $request) -> ?AudiencesContact</code></summary>
 <dl>
 <dd>
@@ -802,7 +867,7 @@ $client->audiences->patchAudienceContact(
 <dl>
 <dd>
 
-**$dataMode:** `?string` — Indicates the data processing mode. In `historical` mode, contact data changes do not trigger automations or webhooks. In `live mode`, such changes do trigger them.
+**$dataMode:** `?string` — Indicates the data processing mode. In `historical` mode, contact data changes do not trigger automations, webhooks or single opt-in or double opt-in workflows. In `live` mode, such changes do trigger them.
     
 </dd>
 </dl>
@@ -973,6 +1038,695 @@ $client->audiences->postAudiencesContactsActionsForget(
 <dd>
 
 **$contactId:** `string` — The unique id for the contact.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Segments
+<details><summary><code>$client-&gt;segments-&gt;getSegmentList($request) -> ?GetSegmentListResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get the segments of a list. The response contains only metadata. It includes advanced segments and read-only segments that other Mailchimp tools made, for example Google Analytics segments and segments from the AI segment builder. The `read_only` property of each segment shows if you can update it.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```php
+$client->segments->getSegmentList(
+    new GetSegmentListRequest([
+        'listId' => 'list_id',
+    ]),
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**$fields:** `?string` — A comma-separated list of fields to return. Reference parameters of sub-objects with dot notation.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$excludeFields:** `?string` — A comma-separated list of fields to exclude. Reference parameters of sub-objects with dot notation.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$count:** `?int` — The number of segments to return. The default is 10. Use a whole number from 1 to 1000. If you use a different value, the API returns a 400 error. The API does not change the value.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$cursor:** `?string` — To get the next page of segments, set `cursor` to the `next_cursor` value from the previous response. Do not make or change a cursor value. If you do, pagination can stop without notice. To get the first page, do not include `cursor`. If a response does not contain `next_cursor`, there are no more pages. If segments are created or deleted while you get the pages, the response can skip or repeat a segment.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$listId:** `string` — The unique ID of the list to get segments from.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$sortField:** `?string` — The field to sort the segments by.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$sortDir:** `?string` — The sort direction. The default is DESC. Use ASC or DESC. The value is not case-sensitive. If you use a different value, the API returns a 400 error.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>$client-&gt;segments-&gt;createSegment($request) -> ?CreateSegmentResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Create an advanced segment from a segment definition. The account's plan must include advanced segmentation. If it does not, the API returns a 403 error.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```php
+$client->segments->createSegment(
+    new CreateSegmentRequest([
+        'definition' => new SegmentDefinition([
+            'conditions' => [
+                [
+                    'field' => "merge0",
+                    'op' => "contains",
+                    'value' => [
+                        "yahoo.com",
+                    ],
+                ],
+            ],
+            'contacts' => new SegmentDefinitionContacts([
+                'email' => new SegmentDefinitionContactsEmail([
+                    'marketing' => [
+                        new SegmentDefinitionContactsEmailMarketingItem([
+                            'sendable' => true,
+                        ]),
+                    ],
+                ]),
+            ]),
+            'match' => SegmentDefinitionMatch::All->value,
+            'schemaVersion' => 2,
+        ]),
+        'listId' => 'a1b2c3d4e5',
+        'name' => 'Example Segment',
+    ]),
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**$definition:** `SegmentDefinition` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$listId:** `string` — The unique ID of the list that contains the segment.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$name:** `string` — The name of the segment.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>$client-&gt;segments-&gt;getSegment($segmentId, $request) -> ?GetSegmentResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get the metadata of a segment. If the segment is not read-only, the response also contains its definition. Read-only segments do not have a definition.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```php
+$client->segments->getSegment(
+    'segment_id',
+    new GetSegmentRequest([]),
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**$segmentId:** `string` — The unique id for the segment.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$fields:** `?string` — A comma-separated list of fields to return. Reference parameters of sub-objects with dot notation.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$excludeFields:** `?string` — A comma-separated list of fields to exclude. Reference parameters of sub-objects with dot notation.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>$client-&gt;segments-&gt;deleteSegment($segmentId)</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Delete an advanced segment. You cannot delete a read-only segment.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```php
+$client->segments->deleteSegment(
+    'segment_id',
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**$segmentId:** `string` — The unique id for the segment.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>$client-&gt;segments-&gt;updateSegment($segmentId, $request) -> ?UpdateSegmentResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Update the name, the definition, or both of an advanced segment. You cannot update a read-only segment. The account's plan must include advanced segmentation. If it does not, the API returns a 403 error. You cannot change `list_id` or `read_only`. If a request includes one of them, the API returns a 400 error.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```php
+$client->segments->updateSegment(
+    'segment_id',
+    new UpdateSegmentRequest([]),
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**$segmentId:** `string` — The unique id for the segment.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$definition:** `?SegmentDefinition` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$name:** `?string` — The name of the segment.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>$client-&gt;segments-&gt;createSegmentSnapshot($segmentId) -> ?CreateSegmentSnapshotResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Start a snapshot of the members of a segment. The API makes the snapshot in the background. Use Get Segment Snapshot to see its status. To snapshot an advanced segment, the account's plan must include advanced segmentation. If it does not, the API returns a 403 error. Other types of segment do not need advanced segmentation.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```php
+$client->segments->createSegmentSnapshot(
+    'segment_id',
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**$segmentId:** `string` — The unique id for the segment.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>$client-&gt;segments-&gt;getSegmentSnapshot($segmentId, $snapshotId) -> ?GetSegmentSnapshotResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get the status of a segment snapshot.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```php
+$client->segments->getSegmentSnapshot(
+    'segment_id',
+    'snapshot_id',
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**$segmentId:** `string` — The unique id for the segment.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$snapshotId:** `string` — The unique id for the snapshot.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>$client-&gt;segments-&gt;getSegmentSnapshotContactIdList($segmentId, $snapshotId, $request) -> ?GetSegmentSnapshotContactIdListResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get the contact IDs of the members in a segment snapshot, one page at a time.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```php
+$client->segments->getSegmentSnapshotContactIdList(
+    'segment_id',
+    'snapshot_id',
+    new GetSegmentSnapshotContactIdListRequest([]),
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**$segmentId:** `string` — The unique id for the segment.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$snapshotId:** `string` — The unique id for the snapshot.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$fields:** `?string` — A comma-separated list of fields to return. Reference parameters of sub-objects with dot notation.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$excludeFields:** `?string` — A comma-separated list of fields to exclude. Reference parameters of sub-objects with dot notation.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$count:** `?int` — The number of records to return. Default value is 10. Maximum value is 1000
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$limit:** `?int` — The number of members to return in one page. The default is 1000. The maximum is 100000.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$cursor:** `?string` — Paginate through a collection of records by setting the `cursor` parameter to a `next_cursor` attribute returned by a previous request. Default value fetches the first "page" of results.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>$client-&gt;segments-&gt;getSegmentCount($segmentId) -> ?GetSegmentCountResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get the current number of members in a segment. If there is no recent count, the API calculates a new count. The request waits until the count is complete.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```php
+$client->segments->getSegmentCount(
+    'segment_id',
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**$segmentId:** `string` — The unique id for the segment.
     
 </dd>
 </dl>
@@ -5052,7 +5806,7 @@ $client->campaigns->listSendChecklist(
 </dl>
 </details>
 
-## ConnectedSites
+## connected-sites
 <details><summary><code>$client-&gt;connectedSites-&gt;list($request) -> ?ListConnectedSitesResponse</code></summary>
 <dl>
 <dd>
@@ -5189,6 +5943,14 @@ $client->connectedSites->create(
 <dd>
 
 **$foreignId:** `string` — The unique identifier for the site.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$listId:** `?string` — The unique identifier for the list associated with the connected site. Optional on create. Required before enabling the Mailchimp tracking pixel.
     
 </dd>
 </dl>
@@ -5329,6 +6091,73 @@ $client->connectedSites->delete(
 </dl>
 </details>
 
+<details><summary><code>$client-&gt;connectedSites-&gt;patchConnectedSitesId($connectedSiteId, $request) -> ?ConnectedSite</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Update a connected site. Only `list_id` can be updated. If the Mailchimp tracking pixel is enabled, its settings are refreshed to use the new list. If that refresh fails, the `list_id` change is kept and an error is returned; retrying the request is safe.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```php
+$client->connectedSites->patchConnectedSitesId(
+    'connected_site_id',
+    new PatchConnectedSitesIdRequest([
+        'listId' => '1a2df69511',
+    ]),
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**$connectedSiteId:** `string` — The unique identifier for the site.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$listId:** `string` — The unique identifier for the list associated with the connected site. Required before enabling the Mailchimp tracking pixel. Can only be set for connected sites that aren't linked to an e-commerce store.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>$client-&gt;connectedSites-&gt;createActionVerifyScriptInstallation($connectedSiteId)</code></summary>
 <dl>
 <dd>
@@ -5357,6 +6186,118 @@ Verify that the connected sites script has been installed, either via the script
 
 ```php
 $client->connectedSites->createActionVerifyScriptInstallation(
+    'connected_site_id',
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**$connectedSiteId:** `string` — The unique identifier for the site.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>$client-&gt;connectedSites-&gt;postConnectedSitesIdActionsEnablePixel($connectedSiteId)</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Enable the Mailchimp tracking pixel for a connected site. The connected site should have an associated list (`list_id`, set when creating or updating the connected site); enabling may fail with a 400 error if no list is associated.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```php
+$client->connectedSites->postConnectedSitesIdActionsEnablePixel(
+    'connected_site_id',
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**$connectedSiteId:** `string` — The unique identifier for the site.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>$client-&gt;connectedSites-&gt;postConnectedSitesIdActionsDisablePixel($connectedSiteId)</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Disable the Mailchimp tracking pixel for a connected site.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```php
+$client->connectedSites->postConnectedSitesIdActionsDisablePixel(
     'connected_site_id',
 );
 ```
@@ -17690,7 +18631,9 @@ Add a new note for a specific subscriber.
 $client->lists->createMemberNote(
     'list_id',
     'subscriber_hash',
-    new CreateMemberNoteListsRequest([]),
+    new CreateMemberNoteListsRequest([
+        'note' => 'note',
+    ]),
 );
 ```
 </dd>
@@ -17722,7 +18665,7 @@ $client->lists->createMemberNote(
 <dl>
 <dd>
 
-**$note:** `?string` — The content of the note. Note length is limited to 1,000 characters.
+**$note:** `string` — The content of the note. Note length is limited to 1,000 characters.
     
 </dd>
 </dl>
@@ -23906,6 +24849,7 @@ Create a new SMS campaign.
 $client->smsCampaigns->create(
     new CreateSmsCampaignsRequest([
         'name' => 'name',
+        'listId' => 1,
     ]),
 );
 ```
@@ -23930,7 +24874,7 @@ $client->smsCampaigns->create(
 <dl>
 <dd>
 
-**$listId:** `?int` — The numeric ID of the list to send the campaign to.
+**$listId:** `int` — The numeric ID of the list to send the campaign to.
     
 </dd>
 </dl>

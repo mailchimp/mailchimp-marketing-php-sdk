@@ -1,11 +1,28 @@
 <?php
 
+// Copyright © 2026 Intuit Inc.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+//
+// SPDX-License-Identifier: Apache-2.0
+
 namespace Mailchimp;
 
 use Mailchimp\Root\RootClient;
 use Mailchimp\AccountExports\AccountExportsClient;
 use Mailchimp\ActivityFeed\ActivityFeedClient;
 use Mailchimp\Audiences\AudiencesClient;
+use Mailchimp\Segments\SegmentsClient;
 use Mailchimp\AuthorizedApps\AuthorizedAppsClient;
 use Mailchimp\Automations\AutomationsClient;
 use Mailchimp\BatchWebhooks\BatchWebhooksClient;
@@ -54,6 +71,11 @@ class MailchimpClient
      * @var AudiencesClient $audiences
      */
     public AudiencesClient $audiences;
+
+    /**
+     * @var SegmentsClient $segments
+     */
+    public SegmentsClient $segments;
 
     /**
      * @var AuthorizedAppsClient $authorizedApps
@@ -209,8 +231,8 @@ class MailchimpClient
             'Authorization' => "Bearer $token",
             'X-Fern-Language' => 'PHP',
             'X-Fern-SDK-Name' => 'Mailchimp',
-            'X-Fern-SDK-Version' => '1.0.3',
-            'User-Agent' => 'mailchimp/marketing-sdk/1.0.3',
+            'X-Fern-SDK-Version' => '1.0.4',
+            'User-Agent' => 'mailchimp/marketing-sdk/1.0.4',
         ];
 
         $this->options = $options ?? [];
@@ -228,6 +250,7 @@ class MailchimpClient
         $this->accountExports = new AccountExportsClient($this->client, $this->options);
         $this->activityFeed = new ActivityFeedClient($this->client, $this->options);
         $this->audiences = new AudiencesClient($this->client, $this->options);
+        $this->segments = new SegmentsClient($this->client, $this->options);
         $this->authorizedApps = new AuthorizedAppsClient($this->client, $this->options);
         $this->automations = new AutomationsClient($this->client, $this->options);
         $this->batchWebhooks = new BatchWebhooksClient($this->client, $this->options);
