@@ -36,5 +36,582 @@ generations:
     cli_version: unknown
     generator_versions:
       fernapi/fern-php-sdk: 2.22.1
-current_generation: c9df2a211b1bce74e2721064d63dccb041fcd915
-patches: []
+  - commit_sha: 5ae4bede1a3eec4d407ff46838002e6a640010e0
+    tree_hash: 90e18811812b70544385b0219433aebe5ffcf2dd
+    timestamp: 2026-12-11T18:05:48.680Z
+    cli_version: unknown
+    generator_versions:
+      fernapi/fern-php-sdk: 2.34.1
+current_generation: 5ae4bede1a3eec4d407ff46838002e6a640010e0
+patches:
+  - id: patch-665c477f
+    content_hash: sha256:bfaaa6550708c47dcac20c91c94b9d3873f38a8d0efa3ac15318c280f1ce0dd2
+    original_commit: 665c477ffd072dd06a3cfc3150e52d960902b3f8
+    original_message: Release 1.0.3
+    original_author: mailchimp-api-bot <idi-api-core@intuit.com>
+    base_generation: 6e34fbd4325696969f96420fa8aea5852bbf115a
+    files:
+      - composer.json
+      - src/MailchimpClient.php
+    patch_content: |
+      diff --git a/README.md b/README.md
+      index 9bfcce9..0ec6c5c 100644
+      --- a/README.md
+      +++ b/README.md
+      @@ -1,5 +1,6 @@
+       # Mailchimp PHP Library
+       
+      +[![fern shield](https://img.shields.io/badge/%F0%9F%8C%BF-Built%20with%20Fern-brightgreen)](https://buildwithfern.com?utm_source=github&utm_medium=github&utm_campaign=readme&utm_source=https%3A%2F%2Fgithub.com%2Fmailchimp%2Fmailchimp-marketing-php-sdk)
+       [![php shield](https://img.shields.io/badge/php-packagist-pink)](https://packagist.org/packages/mailchimp/marketing-sdk)
+       
+       The Mailchimp PHP library provides convenient access to the Mailchimp APIs from PHP.
+      diff --git a/composer.json b/composer.json
+      index 5252fc4..c7e4793 100644
+      --- a/composer.json
+      +++ b/composer.json
+      @@ -1,13 +1,13 @@
+       {
+         "name": "mailchimp/marketing-sdk",
+      -  "version": "0.0.222",
+      +  "version": "1.0.3",
+         "description": "Mailchimp PHP Library",
+         "keywords": [
+           "mailchimp",
+           "api",
+           "sdk"
+         ],
+      -  "license": "Apache-2.0",
+      +  "license": [],
+         "require": {
+           "php": "^8.1",
+           "ext-json": "*",
+      diff --git a/src/MailchimpClient.php b/src/MailchimpClient.php
+      index 9e407a9..0b883f2 100644
+      --- a/src/MailchimpClient.php
+      +++ b/src/MailchimpClient.php
+      @@ -209,8 +209,8 @@ class MailchimpClient
+                   'Authorization' => "Bearer $token",
+                   'X-Fern-Language' => 'PHP',
+                   'X-Fern-SDK-Name' => 'Mailchimp',
+      -            'X-Fern-SDK-Version' => '0.0.222',
+      -            'User-Agent' => 'mailchimp/marketing-sdk/0.0.222',
+      +            'X-Fern-SDK-Version' => '1.0.3',
+      +            'User-Agent' => 'mailchimp/marketing-sdk/1.0.3',
+               ];
+       
+               $this->options = $options ?? [];
+    theirs_snapshot:
+      README.md: |
+        # Mailchimp PHP Library
+
+        [![fern shield](https://img.shields.io/badge/%F0%9F%8C%BF-Built%20with%20Fern-brightgreen)](https://buildwithfern.com?utm_source=github&utm_medium=github&utm_campaign=readme&utm_source=https%3A%2F%2Fgithub.com%2Fmailchimp%2Fmailchimp-marketing-php-sdk)
+        [![php shield](https://img.shields.io/badge/php-packagist-pink)](https://packagist.org/packages/mailchimp/marketing-sdk)
+
+        The Mailchimp PHP library provides convenient access to the Mailchimp APIs from PHP.
+
+        ## Table of Contents
+
+        - [Requirements](#requirements)
+        - [Installation](#installation)
+        - [Usage](#usage)
+        - [Environments](#environments)
+        - [Exception Handling](#exception-handling)
+        - [Pagination](#pagination)
+        - [Advanced](#advanced)
+          - [Custom Client](#custom-client)
+          - [Retries](#retries)
+          - [Timeouts](#timeouts)
+        - [Contributing](#contributing)
+
+        ## Requirements
+
+        This SDK requires PHP ^8.1.
+
+        ## Installation
+
+        ```sh
+        composer require mailchimp/marketing-sdk
+        ```
+
+        ## Usage
+
+        Instantiate and use the client with the following:
+
+        ```php
+        <?php
+
+        namespace Example;
+
+        use Mailchimp\MailchimpClient;
+        use Mailchimp\AccountExports\Requests\CreateAccountExportsRequest;
+        use Mailchimp\AccountExports\Types\CreateAccountExportsRequestIncludeStagesItem;
+
+        $client = new MailchimpClient(
+            token: '<token>',
+        );
+        $client->accountExports->create(
+            new CreateAccountExportsRequest([
+                'includeStages' => [
+                    CreateAccountExportsRequestIncludeStagesItem::Audiences->value,
+                    CreateAccountExportsRequestIncludeStagesItem::GalleryFiles->value,
+                ],
+            ]),
+        );
+
+        ```
+
+        ## Environments
+
+        This SDK allows you to configure different environments for API requests.
+
+        ```php
+        The SDK defaults to the `Default_` environment. To use a different environment, pass it to the client constructor:
+
+        ```php
+        use Mailchimp\MailchimpClient;
+        use Mailchimp\Environments;
+
+        $client = new MailchimpClient(
+            token: '<YOUR_TOKEN>',
+            options: [
+                'baseUrl' => Environments::Staging->value
+            ]
+        );
+        ```
+
+        Available environments:
+        - `Environments::Default_`
+        ```
+
+        ## Exception Handling
+
+        When the API returns a non-success status code (4xx or 5xx response), an exception will be thrown.
+
+        ```php
+        use Mailchimp\Exceptions\MailchimpApiException;
+        use Mailchimp\Exceptions\MailchimpException;
+
+        try {
+            $response = $client->accountExports->create(...);
+        } catch (MailchimpApiException $e) {
+            echo 'API Exception occurred: ' . $e->getMessage() . "\n";
+            echo 'Status Code: ' . $e->getCode() . "\n";
+            echo 'Response Body: ' . $e->getBody() . "\n";
+            // Optionally, rethrow the exception or handle accordingly.
+        }
+        ```
+
+        ## Pagination
+
+        List endpoints return a `Pager<T>` which lets you loop over all items and the SDK will automatically make multiple HTTP requests for you.
+
+        ```php
+        use Mailchimp\MailchimpClient;
+
+        $client = new MailchimpClient(
+            '<YOUR_TOKEN>',
+            ['baseUrl' => 'https://api.example.com'],
+        );
+
+        $items = $client->accountExports->list(['limit' => 10]);
+
+        foreach ($items as $item) {
+            var_dump($item);
+        }
+        ```
+        You can also iterate page-by-page:
+
+        ```php
+        foreach ($items->getPages() as $page) {
+            foreach ($page->getItems() as $pageItem) {
+                var_dump($pageItem);
+            }
+        }
+        ```
+
+
+        ## Advanced
+
+        ### Custom Client
+
+        This SDK is built to work with any HTTP client that implements the [PSR-18](https://www.php-fig.org/psr/psr-18/) `ClientInterface`.
+        By default, if no client is provided, the SDK will use `php-http/discovery` to find an installed HTTP client.
+        However, you can pass your own client that adheres to `ClientInterface`:
+
+        ```php
+        use Mailchimp\MailchimpClient;
+
+        // Pass any PSR-18 compatible HTTP client implementation.
+        // For example, using Guzzle:
+        $customClient = new \GuzzleHttp\Client([
+            'timeout' => 5.0,
+        ]);
+
+        $client = new MailchimpClient(options: [
+            'client' => $customClient
+        ]);
+
+        // Or using Symfony HttpClient:
+        // $customClient = (new \Symfony\Component\HttpClient\Psr18Client())
+        //     ->withOptions(['timeout' => 5.0]);
+        //
+        // $client = new MailchimpClient(options: [
+        //     'client' => $customClient
+        // ]);
+        ```
+
+        ### Retries
+
+        The SDK is instrumented with automatic retries with exponential backoff. A request will be retried as long
+        as the request is deemed retryable and the number of retry attempts has not grown larger than the configured
+        retry limit (default: 2).
+
+        A request is deemed retryable when any of the following HTTP status codes is returned:
+
+        - [408](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/408) (Timeout)
+        - [429](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/429) (Too Many Requests)
+        - [5XX](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status#server_error_responses) (Internal Server Error)
+
+        The `retryStatusCodes` configuration controls which [5XX](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status#server_error_responses) status codes are retried:
+
+        - `legacy` (default): Retries `408`, `429`, and all `>= 500`
+        - `recommended`: Retries `408`, `429`, `502`, `503`, `504` only (excludes `500 Internal Server Error` to avoid retrying non-idempotent failures)
+
+        Use the `maxRetries` request option to configure this behavior.
+
+        ```php
+        $response = $client->accountExports->create(
+            ...,
+            options: [
+                'maxRetries' => 0 // Override maxRetries at the request level
+            ]
+        );
+        ```
+
+        ### Timeouts
+
+        The SDK defaults to a 30 second timeout. Use the `timeout` option to configure this behavior.
+
+        ```php
+        $response = $client->accountExports->create(
+            ...,
+            options: [
+                'timeout' => 3.0 // Override timeout at the request level
+            ]
+        );
+        ```
+
+        ## Contributing
+
+        While we value open-source contributions to this SDK, this library is generated programmatically.
+        Additions made directly to this library would have to be moved over to our generation code,
+        otherwise they would be overwritten upon the next generated release. Feel free to open a PR as
+        a proof of concept, but know that we will not be able to merge it as-is. We suggest opening
+        an issue first to discuss with us!
+
+        On the other hand, contributions to the README are always very welcome!
+      composer.json: |-
+        {
+          "name": "mailchimp/marketing-sdk",
+          "version": "1.0.3",
+          "description": "Mailchimp PHP Library",
+          "keywords": [
+            "mailchimp",
+            "api",
+            "sdk"
+          ],
+          "license": [],
+          "require": {
+            "php": "^8.1",
+            "ext-json": "*",
+            "psr/http-client": "^1.0",
+            "psr/http-client-implementation": "^1.0",
+            "psr/http-factory": "^1.0",
+            "psr/http-factory-implementation": "^1.0",
+            "psr/http-message": "^1.1 || ^2.0",
+            "php-http/discovery": "^1.0",
+            "php-http/multipart-stream-builder": "^1.0"
+          },
+          "require-dev": {
+            "phpunit/phpunit": "^12.5.22",
+            "friendsofphp/php-cs-fixer": "3.5.0",
+            "phpstan/phpstan": "^1.12",
+            "guzzlehttp/guzzle": "^7.4"
+          },
+          "autoload": {
+            "psr-4": {
+              "Mailchimp\\": "src/"
+            }
+          },
+          "autoload-dev": {
+            "psr-4": {
+              "Mailchimp\\Tests\\": "tests/"
+            }
+          },
+          "scripts": {
+            "build": [
+              "@php -l src",
+              "@php -l tests"
+            ],
+            "test": "phpunit",
+            "analyze": "phpstan analyze src tests --memory-limit=1G"
+          }
+        }
+      src/MailchimpClient.php: |
+        <?php
+
+        namespace Mailchimp;
+
+        use Mailchimp\Root\RootClient;
+        use Mailchimp\AccountExports\AccountExportsClient;
+        use Mailchimp\ActivityFeed\ActivityFeedClient;
+        use Mailchimp\Audiences\AudiencesClient;
+        use Mailchimp\AuthorizedApps\AuthorizedAppsClient;
+        use Mailchimp\Automations\AutomationsClient;
+        use Mailchimp\BatchWebhooks\BatchWebhooksClient;
+        use Mailchimp\Batches\BatchesClient;
+        use Mailchimp\CampaignFolders\CampaignFoldersClient;
+        use Mailchimp\Campaigns\CampaignsClient;
+        use Mailchimp\ConnectedSites\ConnectedSitesClient;
+        use Mailchimp\Conversations\ConversationsClient;
+        use Mailchimp\CustomerJourneys\CustomerJourneysClient;
+        use Mailchimp\Ecommerce\EcommerceClient;
+        use Mailchimp\FacebookAds\FacebookAdsClient;
+        use Mailchimp\FileManager\FileManagerClient;
+        use Mailchimp\LandingPages\LandingPagesClient;
+        use Mailchimp\Lists\ListsClient;
+        use Mailchimp\Surveys\SurveysClient;
+        use Mailchimp\Ping\PingClient;
+        use Mailchimp\Reporting\ReportingClient;
+        use Mailchimp\Reports\ReportsClient;
+        use Mailchimp\SearchCampaigns\SearchCampaignsClient;
+        use Mailchimp\SmsCampaigns\SmsCampaignsClient;
+        use Mailchimp\SearchMembers\SearchMembersClient;
+        use Mailchimp\TemplateFolders\TemplateFoldersClient;
+        use Mailchimp\Templates\TemplatesClient;
+        use Mailchimp\VerifiedDomains\VerifiedDomainsClient;
+        use Psr\Http\Client\ClientInterface;
+        use Mailchimp\Core\Client\RawClient;
+
+        class MailchimpClient
+        {
+            /**
+             * @var RootClient $root
+             */
+            public RootClient $root;
+
+            /**
+             * @var AccountExportsClient $accountExports
+             */
+            public AccountExportsClient $accountExports;
+
+            /**
+             * @var ActivityFeedClient $activityFeed
+             */
+            public ActivityFeedClient $activityFeed;
+
+            /**
+             * @var AudiencesClient $audiences
+             */
+            public AudiencesClient $audiences;
+
+            /**
+             * @var AuthorizedAppsClient $authorizedApps
+             */
+            public AuthorizedAppsClient $authorizedApps;
+
+            /**
+             * @var AutomationsClient $automations
+             */
+            public AutomationsClient $automations;
+
+            /**
+             * @var BatchWebhooksClient $batchWebhooks
+             */
+            public BatchWebhooksClient $batchWebhooks;
+
+            /**
+             * @var BatchesClient $batches
+             */
+            public BatchesClient $batches;
+
+            /**
+             * @var CampaignFoldersClient $campaignFolders
+             */
+            public CampaignFoldersClient $campaignFolders;
+
+            /**
+             * @var CampaignsClient $campaigns
+             */
+            public CampaignsClient $campaigns;
+
+            /**
+             * @var ConnectedSitesClient $connectedSites
+             */
+            public ConnectedSitesClient $connectedSites;
+
+            /**
+             * @var ConversationsClient $conversations
+             */
+            public ConversationsClient $conversations;
+
+            /**
+             * @var CustomerJourneysClient $customerJourneys
+             */
+            public CustomerJourneysClient $customerJourneys;
+
+            /**
+             * @var EcommerceClient $ecommerce
+             */
+            public EcommerceClient $ecommerce;
+
+            /**
+             * @var FacebookAdsClient $facebookAds
+             */
+            public FacebookAdsClient $facebookAds;
+
+            /**
+             * @var FileManagerClient $fileManager
+             */
+            public FileManagerClient $fileManager;
+
+            /**
+             * @var LandingPagesClient $landingPages
+             */
+            public LandingPagesClient $landingPages;
+
+            /**
+             * @var ListsClient $lists
+             */
+            public ListsClient $lists;
+
+            /**
+             * @var SurveysClient $surveys
+             */
+            public SurveysClient $surveys;
+
+            /**
+             * @var PingClient $ping
+             */
+            public PingClient $ping;
+
+            /**
+             * @var ReportingClient $reporting
+             */
+            public ReportingClient $reporting;
+
+            /**
+             * @var ReportsClient $reports
+             */
+            public ReportsClient $reports;
+
+            /**
+             * @var SearchCampaignsClient $searchCampaigns
+             */
+            public SearchCampaignsClient $searchCampaigns;
+
+            /**
+             * @var SmsCampaignsClient $smsCampaigns
+             */
+            public SmsCampaignsClient $smsCampaigns;
+
+            /**
+             * @var SearchMembersClient $searchMembers
+             */
+            public SearchMembersClient $searchMembers;
+
+            /**
+             * @var TemplateFoldersClient $templateFolders
+             */
+            public TemplateFoldersClient $templateFolders;
+
+            /**
+             * @var TemplatesClient $templates
+             */
+            public TemplatesClient $templates;
+
+            /**
+             * @var VerifiedDomainsClient $verifiedDomains
+             */
+            public VerifiedDomainsClient $verifiedDomains;
+
+            /**
+             * @var array{
+             *   baseUrl?: string,
+             *   client?: ClientInterface,
+             *   maxRetries?: int,
+             *   timeout?: float,
+             *   headers?: array<string, string>,
+             * } $options @phpstan-ignore-next-line Property is used in endpoint methods via HttpEndpointGenerator
+             */
+            private array $options;
+
+            /**
+             * @var RawClient $client
+             */
+            private RawClient $client;
+
+            /**
+             * @param string $token The token to use for authentication.
+             * @param ?array{
+             *   baseUrl?: string,
+             *   client?: ClientInterface,
+             *   maxRetries?: int,
+             *   timeout?: float,
+             *   headers?: array<string, string>,
+             * } $options
+             */
+            public function __construct(
+                string $token,
+                ?array $options = null,
+            ) {
+                $defaultHeaders = [
+                    'Authorization' => "Bearer $token",
+                    'X-Fern-Language' => 'PHP',
+                    'X-Fern-SDK-Name' => 'Mailchimp',
+                    'X-Fern-SDK-Version' => '1.0.3',
+                    'User-Agent' => 'mailchimp/marketing-sdk/1.0.3',
+                ];
+
+                $this->options = $options ?? [];
+
+                $this->options['headers'] = array_merge(
+                    $defaultHeaders,
+                    $this->options['headers'] ?? [],
+                );
+
+                $this->client = new RawClient(
+                    options: $this->options,
+                );
+
+                $this->root = new RootClient($this->client, $this->options);
+                $this->accountExports = new AccountExportsClient($this->client, $this->options);
+                $this->activityFeed = new ActivityFeedClient($this->client, $this->options);
+                $this->audiences = new AudiencesClient($this->client, $this->options);
+                $this->authorizedApps = new AuthorizedAppsClient($this->client, $this->options);
+                $this->automations = new AutomationsClient($this->client, $this->options);
+                $this->batchWebhooks = new BatchWebhooksClient($this->client, $this->options);
+                $this->batches = new BatchesClient($this->client, $this->options);
+                $this->campaignFolders = new CampaignFoldersClient($this->client, $this->options);
+                $this->campaigns = new CampaignsClient($this->client, $this->options);
+                $this->connectedSites = new ConnectedSitesClient($this->client, $this->options);
+                $this->conversations = new ConversationsClient($this->client, $this->options);
+                $this->customerJourneys = new CustomerJourneysClient($this->client, $this->options);
+                $this->ecommerce = new EcommerceClient($this->client, $this->options);
+                $this->facebookAds = new FacebookAdsClient($this->client, $this->options);
+                $this->fileManager = new FileManagerClient($this->client, $this->options);
+                $this->landingPages = new LandingPagesClient($this->client, $this->options);
+                $this->lists = new ListsClient($this->client, $this->options);
+                $this->surveys = new SurveysClient($this->client, $this->options);
+                $this->ping = new PingClient($this->client, $this->options);
+                $this->reporting = new ReportingClient($this->client, $this->options);
+                $this->reports = new ReportsClient($this->client, $this->options);
+                $this->searchCampaigns = new SearchCampaignsClient($this->client, $this->options);
+                $this->smsCampaigns = new SmsCampaignsClient($this->client, $this->options);
+                $this->searchMembers = new SearchMembersClient($this->client, $this->options);
+                $this->templateFolders = new TemplateFoldersClient($this->client, $this->options);
+                $this->templates = new TemplatesClient($this->client, $this->options);
+                $this->verifiedDomains = new VerifiedDomainsClient($this->client, $this->options);
+            }
+        }
+    status: unresolved
