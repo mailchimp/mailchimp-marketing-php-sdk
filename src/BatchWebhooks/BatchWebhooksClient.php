@@ -1,5 +1,21 @@
 <?php
 
+// Copyright © 2026 Intuit Inc.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+//
+// SPDX-License-Identifier: Apache-2.0
+
 namespace Mailchimp\BatchWebhooks;
 
 use Psr\Http\Client\ClientInterface;
@@ -10,6 +26,7 @@ use Mailchimp\Types\BatchWebhook;
 use Mailchimp\Core\Pagination\OffsetPager;
 use Mailchimp\BatchWebhooks\Types\ListBatchWebhooksResponse;
 use Mailchimp\BatchWebhooks\Requests\CreateBatchWebhooksRequest;
+use Mailchimp\BatchWebhooks\Types\CreateBatchWebhooksResponse;
 use Mailchimp\Exceptions\MailchimpException;
 use Mailchimp\Exceptions\MailchimpApiException;
 use Mailchimp\Core\Json\JsonApiRequest;
@@ -116,11 +133,11 @@ class BatchWebhooksClient
      *   queryParameters?: array<string, mixed>,
      *   bodyProperties?: array<string, mixed>,
      * } $options
-     * @return ?BatchWebhook
+     * @return ?CreateBatchWebhooksResponse
      * @throws MailchimpException
      * @throws MailchimpApiException
      */
-    public function create(CreateBatchWebhooksRequest $request, ?array $options = null): ?BatchWebhook
+    public function create(CreateBatchWebhooksRequest $request, ?array $options = null): ?CreateBatchWebhooksResponse
     {
         $options = array_merge($this->options, $options ?? []);
         try {
@@ -139,7 +156,7 @@ class BatchWebhooksClient
                 if (empty($json)) {
                     return null;
                 }
-                return BatchWebhook::fromJson($json);
+                return CreateBatchWebhooksResponse::fromJson($json);
             }
         } catch (JsonException $e) {
             throw new MailchimpException(message: "Failed to deserialize response: {$e->getMessage()}", previous: $e);

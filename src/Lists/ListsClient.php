@@ -1,5 +1,21 @@
 <?php
 
+// Copyright © 2026 Intuit Inc.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+//
+// SPDX-License-Identifier: Apache-2.0
+
 namespace Mailchimp\Lists;
 
 use Psr\Http\Client\ClientInterface;
@@ -104,6 +120,7 @@ use Mailchimp\Lists\Requests\ListTagSearchListsRequest;
 use Mailchimp\Lists\Types\ListTagSearchListsResponse;
 use Mailchimp\Lists\Types\ListWebhooksListsResponse;
 use Mailchimp\Lists\Requests\CreateWebhookListsRequest;
+use Mailchimp\Lists\Types\CreateWebhookListsResponse;
 use Mailchimp\Types\ListWebhooks;
 use Mailchimp\Lists\Requests\UpdateWebhookListsRequest;
 
@@ -2191,7 +2208,9 @@ class ListsClient
      * $client->lists->createMemberNote(
      *     'list_id',
      *     'subscriber_hash',
-     *     new CreateMemberNoteListsRequest([]),
+     *     new CreateMemberNoteListsRequest([
+     *         'note' => 'note',
+     *     ]),
      * );
      * ```
      *
@@ -2210,7 +2229,7 @@ class ListsClient
      * @throws MailchimpException
      * @throws MailchimpApiException
      */
-    public function createMemberNote(string $listId, string $subscriberHash, CreateMemberNoteListsRequest $request = new CreateMemberNoteListsRequest(), ?array $options = null): ?MemberNotes
+    public function createMemberNote(string $listId, string $subscriberHash, CreateMemberNoteListsRequest $request, ?array $options = null): ?MemberNotes
     {
         $options = array_merge($this->options, $options ?? []);
         try {
@@ -3905,11 +3924,11 @@ class ListsClient
      *   queryParameters?: array<string, mixed>,
      *   bodyProperties?: array<string, mixed>,
      * } $options
-     * @return ?ListWebhooks
+     * @return ?CreateWebhookListsResponse
      * @throws MailchimpException
      * @throws MailchimpApiException
      */
-    public function createWebhook(string $listId, CreateWebhookListsRequest $request, ?array $options = null): ?ListWebhooks
+    public function createWebhook(string $listId, CreateWebhookListsRequest $request, ?array $options = null): ?CreateWebhookListsResponse
     {
         $options = array_merge($this->options, $options ?? []);
         try {
@@ -3928,7 +3947,7 @@ class ListsClient
                 if (empty($json)) {
                     return null;
                 }
-                return ListWebhooks::fromJson($json);
+                return CreateWebhookListsResponse::fromJson($json);
             }
         } catch (JsonException $e) {
             throw new MailchimpException(message: "Failed to deserialize response: {$e->getMessage()}", previous: $e);

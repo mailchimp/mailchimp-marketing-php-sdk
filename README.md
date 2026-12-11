@@ -1,6 +1,5 @@
 # Mailchimp PHP Library
 
-[![fern shield](https://img.shields.io/badge/%F0%9F%8C%BF-Built%20with%20Fern-brightgreen)](https://buildwithfern.com?utm_source=github&utm_medium=github&utm_campaign=readme&utm_source=https%3A%2F%2Fgithub.com%2Fmailchimp%2Fmailchimp-marketing-php-sdk)
 [![php shield](https://img.shields.io/badge/php-packagist-pink)](https://packagist.org/packages/mailchimp/marketing-sdk)
 
 The Mailchimp PHP library provides convenient access to the Mailchimp APIs from PHP.
@@ -70,7 +69,7 @@ use Mailchimp\Environments;
 $client = new MailchimpClient(
     token: '<YOUR_TOKEN>',
     options: [
-        'baseUrl' => Environments::Staging->value
+        'baseUrl' => Environments::Default_->value
     ]
 );
 ```
@@ -88,7 +87,7 @@ use Mailchimp\Exceptions\MailchimpApiException;
 use Mailchimp\Exceptions\MailchimpException;
 
 try {
-    $response = $client->accountExports->create(...);
+    $response = $client->accountExports->create(/* ... */);
 } catch (MailchimpApiException $e) {
     echo 'API Exception occurred: ' . $e->getMessage() . "\n";
     echo 'Status Code: ' . $e->getCode() . "\n";
@@ -166,12 +165,8 @@ A request is deemed retryable when any of the following HTTP status codes is ret
 
 - [408](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/408) (Timeout)
 - [429](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/429) (Too Many Requests)
-- [5XX](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status#server_error_responses) (Internal Server Error)
+- [5XX](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status#server_error_responses) (All server errors, including 500)
 
-The `retryStatusCodes` configuration controls which [5XX](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status#server_error_responses) status codes are retried:
-
-- `legacy` (default): Retries `408`, `429`, and all `>= 500`
-- `recommended`: Retries `408`, `429`, `502`, `503`, `504` only (excludes `500 Internal Server Error` to avoid retrying non-idempotent failures)
 
 Use the `maxRetries` request option to configure this behavior.
 
@@ -186,7 +181,8 @@ $response = $client->accountExports->create(
 
 ### Timeouts
 
-The SDK defaults to a 30 second timeout. Use the `timeout` option to configure this behavior.
+The SDK does not set a default timeout, so the underlying HTTP client's own default applies. Use the
+`timeout` option to configure this behavior.
 
 ```php
 $response = $client->accountExports->create(
