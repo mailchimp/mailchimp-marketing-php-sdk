@@ -1,5 +1,21 @@
 <?php
 
+// Copyright © 2026 Intuit Inc.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+//
+// SPDX-License-Identifier: Apache-2.0
+
 namespace Mailchimp\Types;
 
 use Mailchimp\Core\Json\JsonSerializableType;
@@ -104,6 +120,12 @@ class SmsCampaign extends JsonSerializableType
     public ?array $excludedSegments;
 
     /**
+     * @var ?SmsCampaignCampaignSegments $campaignSegments The campaign's targeting with each segment's type. `regular` covers tags and saved segments; `advanced` covers advanced segments. Segment IDs alone cannot distinguish the two. Returned when you get or update a single campaign. Omitted from list and create responses, for campaigns that send to the whole audience, and for older campaigns saved before segment types were recorded. Read-only: `PATCH` takes `segments` and `excluded_segments`, keeps the type of IDs already on the campaign, and adds new IDs (and IDs on older campaigns) as `regular`.
+     */
+    #[JsonProperty('campaign_segments')]
+    public ?SmsCampaignCampaignSegments $campaignSegments;
+
+    /**
      * @var ?array<SmsCampaignLinksItem> $links A list of link types and descriptions for the API schema documents.
      */
     #[JsonProperty('_links'), ArrayType([SmsCampaignLinksItem::class])]
@@ -126,6 +148,7 @@ class SmsCampaign extends JsonSerializableType
      *   folderId?: ?string,
      *   segments?: ?array<int>,
      *   excludedSegments?: ?array<int>,
+     *   campaignSegments?: ?SmsCampaignCampaignSegments,
      *   links?: ?array<SmsCampaignLinksItem>,
      * } $values
      */
@@ -147,6 +170,7 @@ class SmsCampaign extends JsonSerializableType
         $this->folderId = $values['folderId'] ?? null;
         $this->segments = $values['segments'] ?? null;
         $this->excludedSegments = $values['excludedSegments'] ?? null;
+        $this->campaignSegments = $values['campaignSegments'] ?? null;
         $this->links = $values['links'] ?? null;
     }
 
