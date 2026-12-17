@@ -6,14 +6,12 @@
     "licenseHeader": "Copyright © 2026 Intuit Inc.\n\nLicensed under the Apache License, Version 2.0 (the \"License\");\nyou may not use this file except in compliance with the License.\nYou may obtain a copy of the License at\n\n    http://www.apache.org/licenses/LICENSE-2.0\n\nUnless required by applicable law or agreed to in writing, software\ndistributed under the License is distributed on an \"AS IS\" BASIS,\nWITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\nSee the License for the specific language governing permissions and\nlimitations under the License.\n\nSPDX-License-Identifier: Apache-2.0\n",
     "rejectEmptyDateTimeStrings": true,
     "clientName": "MailchimpClient",
-    "packageName": "mailchimp/marketing-sdk",
-    "composerJson": {
-      "license": "Apache-2.0"
-    }
+    "packageName": "mailchimp/marketing-sdk"
   },
-  "originGitCommit": "2915896a998c8e6032a2b84bc4c0d3fdaebf3c0c",
+  "originGitCommit": "7735f2a0b9ec3b8d3e894d41403b5ae3543cbafb",
   "originGitCommitIsDirty": false,
   "invokedBy": "ci",
+  "requestedVersion": "1.0.4",
   "ciProvider": "github",
   "sdkVersion": "1.0.4"
 }

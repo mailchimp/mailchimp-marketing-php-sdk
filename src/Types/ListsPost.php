@@ -42,6 +42,12 @@ class ListsPost extends JsonSerializableType
     public ?string $contactId;
 
     /**
+     * @var ?DateTime $dateAdded The date and time the contact was added to the audience, in ISO 8601 format. This value does not change when the opt-in or signup timestamp is updated.
+     */
+    #[JsonProperty('date_added'), Date(Date::TYPE_DATETIME)]
+    public ?DateTime $dateAdded;
+
+    /**
      * @var ?string $emailAddress Email address for a subscriber.
      */
     #[JsonProperty('email_address')]
@@ -177,6 +183,7 @@ class ListsPost extends JsonSerializableType
      * @param array{
      *   links?: ?array<ListsPostLinksItem>,
      *   contactId?: ?string,
+     *   dateAdded?: ?DateTime,
      *   emailAddress?: ?string,
      *   emailClient?: ?string,
      *   emailType?: ?string,
@@ -206,6 +213,7 @@ class ListsPost extends JsonSerializableType
     ) {
         $this->links = $values['links'] ?? null;
         $this->contactId = $values['contactId'] ?? null;
+        $this->dateAdded = $values['dateAdded'] ?? null;
         $this->emailAddress = $values['emailAddress'] ?? null;
         $this->emailClient = $values['emailClient'] ?? null;
         $this->emailType = $values['emailType'] ?? null;
