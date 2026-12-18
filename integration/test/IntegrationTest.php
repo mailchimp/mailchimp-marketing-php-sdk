@@ -141,6 +141,13 @@ final class IntegrationTest extends TestCase
         self::$listId = $created->id;
     }
 
+    #[TestDox('GET /3.0/lists/{list_id}')]
+    public function testGetList(): void
+    {
+        $list = self::$client->lists->get(self::$listId);
+        $this->assertSame(self::$listId, $list?->id);
+    }
+
     #[TestDox('POST /3.0/lists/{list_id}/members')]
     public function testCreateMember(): void
     {
